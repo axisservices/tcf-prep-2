@@ -1,0 +1,129 @@
+# TCF PREP 2
+
+**Logiciel de préparation au TCF (Test de connaissance du français), TCF Tout Public et TCF Canada.**
+Édité par **AXIS SERVICES**. Il fonctionne sur Windows, entièrement hors ligne, et se distribue sur clé USB.
+
+> Ce dépôt présente l'organisation générale du projet. **Le code source et les contenus d'examens sont privés**
+> et ne sont pas publiés ici.
+
+---
+
+## Ce que fait le logiciel
+
+| Fonction | Description |
+|---|---|
+| **150 examens blancs** | 100 au format TCF Tout Public, 50 au format TCF Canada. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. |
+| **5 épreuves** | Compréhension orale (avec documents sonores), maîtrise des structures de la langue, compréhension écrite, expression écrite, expression orale (enregistrement au micro). |
+| **Résultats** | Score de 100 à 699, niveau du CECRL (A1 à C2) et niveau NCLC pour le TCF Canada. Corrigé détaillé, question par question. |
+| **Quiz** | Séries courtes de 10 ou 20 questions, au choix par épreuve et par niveau. Les questions jamais vues passent en premier. |
+| **Réviser mes erreurs** | Les questions ratées sont gardées et proposées à nouveau jusqu'à ce qu'elles soient réussies. |
+| **Ma progression** | Courbe des notes par épreuve, examen après examen. |
+| **Conseils et orientation** | Point faible de l'élève, conseils selon son objectif (Canada, études, France), plan de révision, phrases utiles. |
+| **Auto-évaluation** | Grille en 5 critères pour noter soi-même l'écrit et l'oral sur 20. |
+| **Licence** | Licence à vie, 1 ordinateur et 1 téléphone, activée par un code, sans Internet. |
+
+---
+
+## Architecture
+
+```
+                 ┌─────────────────────── Poste AXIS SERVICES ───────────────────────┐
+  Contenus  ───► │  AXIS STUDIO (outil interne, Windows)                             │
+  (sources       │   relecture et validation · contrôle des examens · audio de       │
+   privées)      │   synthèse · fabrication des packs · licences                     │
+                 └───────────────┬───────────────────────────────┬──────────────────┘
+                                 │ pack d'examens                 │ licence
+                                 │ (signé et chiffré)             │ (code par WhatsApp)
+                                 ▼                                ▼
+                 ┌────────────────────────── Poste de l'élève ───────────────────────┐
+  Clé USB ─────► │  TCF PREP 2 (Windows ; Android prévu)                             │
+                 │   100 % hors ligne : examens, quiz, résultats, progression        │
+                 └───────────────────────────────────────────────────────────────────┘
+```
+
+**Principe :** toute la logique (formats officiels, déroulement d'un examen, calcul du score, licences, packs)
+est regroupée dans une bibliothèque commune, sans interface, et testée automatiquement. Les deux applications ne
+font que l'affichage.
+
+---
+
+## Organisation du projet
+
+```
+tcf-prep-v2/
+├── packages/
+│   └── tcf_core/           Bibliothèque commune (Dart pur)
+│       ├── formats         formats officiels du TCF (épreuves, durées, nombre de questions)
+│       ├── composition     assemblage d'un examen blanc à partir de la banque de questions
+│       ├── session         déroulement d'un examen (réponses, minuteur, textes, enregistrements)
+│       ├── score           barème : note 100-699, niveaux CECRL, table NCLC
+│       ├── licence         licences et codes d'activation
+│       ├── pack            lecture des packs d'examens signés et chiffrés
+│       └── outils          contrôle des contenus, composition d'examens, fabrication de packs
+│
+├── apps/
+│   ├── etudiant/           TCF PREP 2 : l'application vendue (Flutter)
+│   │   ├── écrans          activation, accueil, examen, résultats, quiz, conseils, à propos
+│   │   ├── progression     courbe de progression
+│   │   └── tests           tests unitaires + tests d'intégration sur Windows
+│   └── studio/             AXIS STUDIO : l'outil interne (Flutter)
+│       ├── validation      relecture des questions (valider / à corriger / refuser)
+│       ├── examens         contrôle de conformité, fabrication du pack USB
+│       └── licences        création des licences
+│
+├── outils/                 Chaîne audio (Python)
+│   ├── fabrication         synthèse vocale des documents sonores, une voix par personnage
+│   ├── vérification        débit, hauteur de voix, répliques manquantes
+│   └── compression         conversion en MP3
+│
+├── packaging/              Installateur Windows
+├── docs/                   Cahier des charges, architecture, format des contenus, licences
+└── contenus/               (privé) banque de questions, examens, audios
+```
+
+---
+
+## Technologies
+
+| Domaine | Outil |
+|---|---|
+| Applications | Flutter / Dart (Windows ; Android prévu) |
+| Documents sonores | Piper (synthèse vocale libre, hors ligne) |
+| Contrôle qualité audio | Vosk (reconnaissance vocale hors ligne) : chaque audio est réécouté automatiquement |
+| Installateur | Inno Setup |
+| Suivi du code | Git |
+
+## Qualité
+
+- **Tests automatiques** : tests unitaires de la logique, et tests d'intégration qui pilotent la vraie
+  application Windows (examen complet, audio, quiz, conseils, progression, auto-évaluation, activation).
+- **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
+- **Contrôle audio** : les 2 900 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
+  vocale) ; ceux qui sont mal compris sont refaits.
+
+## Contenus
+
+Les questions, textes, documents sonores et sujets sont des **contenus originaux** écrits pour TCF PREP. Ce ne
+sont pas des sujets officiels. Ils ont été rédigés et relus avec l'aide d'une intelligence artificielle (Claude).
+
+## Crédits
+
+Documents sonores produits avec le moteur libre **Piper** (licence MIT) et les voix :
+- « siwis » : SIWIS French Speech Synthesis Database, licence CC BY 4.0 ;
+- « upmc » (Jessica, Pierre) : corpus UPMC / MaryTTS, licence CC BY-SA 4.0 ;
+- « tom » : voix française de Tjiho, licence AGPL v3.
+
+## Avertissement
+
+TCF PREP est un outil d'entraînement indépendant. Il n'est ni édité ni approuvé par France Éducation
+international, qui organise le TCF. « TCF » est une marque de France Éducation international. Les notes affichées
+par le logiciel sont des estimations ; seul le vrai TCF donne un résultat officiel.
+
+## Contact
+
+**AXIS SERVICES** — WhatsApp : 0540 07 93 28
+
+---
+
+© AXIS SERVICES. Tous droits réservés. Ce dépôt ne contient aucun code source ; la présentation qu'il contient ne
+peut pas être réutilisée sans autorisation.
