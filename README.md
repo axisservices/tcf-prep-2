@@ -20,7 +20,7 @@
 | **Ma progression** | Courbe des notes par épreuve, examen après examen. |
 | **Conseils et orientation** | Point faible de l'élève, conseils selon son objectif (Canada, études, France), plan de révision, phrases utiles. |
 | **Auto-évaluation** | Grille en 5 critères pour noter soi-même l'écrit et l'oral sur 20. |
-| **Licence** | Licence à vie, 1 ordinateur et 1 téléphone, activée par un code, sans Internet. |
+| **Licence** | Licence à vie pour 1 ordinateur, activée par un code, sans Internet. |
 
 ---
 
@@ -36,7 +36,7 @@
                                  │ (signé et chiffré)             │ (code par WhatsApp)
                                  ▼                                ▼
                  ┌────────────────────────── Poste de l'élève ───────────────────────┐
-  Clé USB ─────► │  TCF PREP 2 (Windows ; Android prévu)                             │
+  Clé USB ─────► │  TCF PREP 2 (Windows)                                             │
                  │   100 % hors ligne : examens, quiz, résultats, progression        │
                  └───────────────────────────────────────────────────────────────────┘
 ```
@@ -87,7 +87,7 @@ tcf-prep-v2/
 
 | Domaine | Outil |
 |---|---|
-| Applications | Flutter / Dart (Windows ; Android prévu) |
+| Applications | Flutter / Dart (Windows) |
 | Documents sonores | Piper (synthèse vocale libre, hors ligne) |
 | Contrôle qualité audio | Vosk (reconnaissance vocale hors ligne) : chaque audio est réécouté automatiquement |
 | Installateur | Inno Setup |
