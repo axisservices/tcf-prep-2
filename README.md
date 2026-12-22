@@ -18,6 +18,9 @@ l'entretien Campus France.**
 | **200 examens blancs** | 100 au format TCF Tout Public, 50 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens Canada et DAP sont composés à partir de la même banque de questions. |
 | **5 épreuves** | Compréhension orale (avec documents sonores), maîtrise des structures de la langue, compréhension écrite, expression écrite, expression orale (enregistrement au micro). |
 | **Résultats** | Score de 100 à 699, niveau du CECRL (A1 à C2) et niveau NCLC pour le TCF Canada. Corrigé détaillé, question par question. |
+| **Une seule épreuve** | Entraînement sur une épreuve au choix, avec le chronomètre du TCF, reprise possible et corrigé détaillé. |
+| **Fiches de révision** | 32 fiches (grammaire, connecteurs, vocabulaire par thème), chacune avec un quiz de 6 questions expliquées. |
+| **Textes modèles** | 300 exemples de réponses pour l'expression écrite et 300 guides pour l'expression orale, avec recherche par mot. |
 | **Quiz** | Séries courtes de 10 ou 20 questions, au choix par épreuve et par niveau. Les questions jamais vues passent en premier. |
 | **Réviser mes erreurs** | Les questions ratées sont gardées et proposées à nouveau jusqu'à ce qu'elles soient réussies. |
 | **Ma progression** | Courbe des notes par épreuve, examen après examen. |
@@ -67,7 +70,7 @@ tcf-prep-v2/
 │
 ├── apps/
 │   ├── etudiant/           AXIS Français : l'application vendue (Flutter)
-│   │   ├── écrans          activation, accueil, examen, résultats, quiz, conseils,
+│   │   ├── écrans          activation, accueil, examen, résultats, quiz, fiches, modèles, conseils,
 │   │   │                   entretien Campus France, à propos
 │   │   ├── progression     courbe de progression
 │   │   └── tests           tests unitaires + tests d'intégration sur Windows
@@ -101,7 +104,7 @@ tcf-prep-v2/
 ## Qualité
 
 - **Tests automatiques** : tests unitaires de la logique, et tests d'intégration qui pilotent la vraie
-  application Windows (examen complet, audio, quiz, conseils, entretien, progression, auto-évaluation, activation).
+  application Windows (examen complet, une seule épreuve, audio, quiz, fiches, textes modèles, conseils, entretien, progression, auto-évaluation, activation).
 - **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
 - **Contrôle audio** : les 2 900 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
   vocale) ; ceux qui sont mal compris sont refaits.
