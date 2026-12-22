@@ -1,4 +1,6 @@
-# TCF PREP 2
+# AXIS Français
+
+*Préparation au TCF. Anciennement « TCF PREP 2 ».*
 
 **Logiciel de préparation au TCF (Test de connaissance du français), TCF Tout Public, TCF Canada et TCF DAP, et à
 l'entretien Campus France.**
@@ -38,7 +40,7 @@ l'entretien Campus France.**
                                  │ (signé et chiffré)             │ (code par WhatsApp)
                                  ▼                                ▼
                  ┌────────────────────────── Poste de l'élève ───────────────────────┐
-  Clé USB ─────► │  TCF PREP 2 (Windows)                                             │
+  Clé USB ─────► │  AXIS Français (Windows)                                          │
                  │   100 % hors ligne : examens, quiz, résultats, progression        │
                  └───────────────────────────────────────────────────────────────────┘
 ```
@@ -64,7 +66,7 @@ tcf-prep-v2/
 │       └── outils          contrôle des contenus, composition d'examens, fabrication de packs
 │
 ├── apps/
-│   ├── etudiant/           TCF PREP 2 : l'application vendue (Flutter)
+│   ├── etudiant/           AXIS Français : l'application vendue (Flutter)
 │   │   ├── écrans          activation, accueil, examen, résultats, quiz, conseils,
 │   │   │                   entretien Campus France, à propos
 │   │   ├── progression     courbe de progression
@@ -106,7 +108,7 @@ tcf-prep-v2/
 
 ## Contenus
 
-Les questions, textes, documents sonores et sujets sont des **contenus originaux** écrits pour TCF PREP. Ce ne
+Les questions, textes, documents sonores et sujets sont des **contenus originaux** écrits pour AXIS Français. Ce ne
 sont pas des sujets officiels. Ils ont été rédigés et relus avec l'aide d'une intelligence artificielle (Claude).
 
 ## Crédits
@@ -118,7 +120,7 @@ Documents sonores produits avec le moteur libre **Piper** (licence MIT) et les v
 
 ## Avertissement
 
-TCF PREP est un outil d'entraînement indépendant. Il n'est ni édité ni approuvé par France Éducation
+AXIS Français est un outil d'entraînement indépendant. Il n'est ni édité ni approuvé par France Éducation
 international, qui organise le TCF. « TCF » est une marque de France Éducation international. AXIS SERVICES n'a pas
 de lien avec Campus France. Les notes affichées
 par le logiciel sont des estimations ; seul le vrai TCF donne un résultat officiel.
