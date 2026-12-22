@@ -1,6 +1,7 @@
 # TCF PREP 2
 
-**Logiciel de préparation au TCF (Test de connaissance du français), TCF Tout Public et TCF Canada.**
+**Logiciel de préparation au TCF (Test de connaissance du français), TCF Tout Public, TCF Canada et TCF DAP, et à
+l'entretien Campus France.**
 Édité par **AXIS SERVICES**. Il fonctionne sur Windows, entièrement hors ligne, et se distribue sur clé USB.
 
 > Ce dépôt présente l'organisation générale du projet. **Le code source et les contenus d'examens sont privés**
@@ -12,13 +13,14 @@
 
 | Fonction | Description |
 |---|---|
-| **150 examens blancs** | 100 au format TCF Tout Public, 50 au format TCF Canada. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. |
+| **200 examens blancs** | 100 au format TCF Tout Public, 50 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens Canada et DAP sont composés à partir de la même banque de questions. |
 | **5 épreuves** | Compréhension orale (avec documents sonores), maîtrise des structures de la langue, compréhension écrite, expression écrite, expression orale (enregistrement au micro). |
 | **Résultats** | Score de 100 à 699, niveau du CECRL (A1 à C2) et niveau NCLC pour le TCF Canada. Corrigé détaillé, question par question. |
 | **Quiz** | Séries courtes de 10 ou 20 questions, au choix par épreuve et par niveau. Les questions jamais vues passent en premier. |
 | **Réviser mes erreurs** | Les questions ratées sont gardées et proposées à nouveau jusqu'à ce qu'elles soient réussies. |
 | **Ma progression** | Courbe des notes par épreuve, examen après examen. |
 | **Conseils et orientation** | Point faible de l'élève, conseils selon son objectif (Canada, études, France), plan de révision, phrases utiles. |
+| **Entretien Campus France** | Étapes de la procédure, 24 questions fréquentes avec conseils et exemples, fiche « Mon projet », simulation d'entretien chronométrée. |
 | **Auto-évaluation** | Grille en 5 critères pour noter soi-même l'écrit et l'oral sur 20. |
 | **Licence** | Licence à vie pour 1 ordinateur, activée par un code, sans Internet. |
 
@@ -63,7 +65,8 @@ tcf-prep-v2/
 │
 ├── apps/
 │   ├── etudiant/           TCF PREP 2 : l'application vendue (Flutter)
-│   │   ├── écrans          activation, accueil, examen, résultats, quiz, conseils, à propos
+│   │   ├── écrans          activation, accueil, examen, résultats, quiz, conseils,
+│   │   │                   entretien Campus France, à propos
 │   │   ├── progression     courbe de progression
 │   │   └── tests           tests unitaires + tests d'intégration sur Windows
 │   └── studio/             AXIS STUDIO : l'outil interne (Flutter)
@@ -96,7 +99,7 @@ tcf-prep-v2/
 ## Qualité
 
 - **Tests automatiques** : tests unitaires de la logique, et tests d'intégration qui pilotent la vraie
-  application Windows (examen complet, audio, quiz, conseils, progression, auto-évaluation, activation).
+  application Windows (examen complet, audio, quiz, conseils, entretien, progression, auto-évaluation, activation).
 - **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
 - **Contrôle audio** : les 2 900 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
   vocale) ; ceux qui sont mal compris sont refaits.
@@ -116,12 +119,13 @@ Documents sonores produits avec le moteur libre **Piper** (licence MIT) et les v
 ## Avertissement
 
 TCF PREP est un outil d'entraînement indépendant. Il n'est ni édité ni approuvé par France Éducation
-international, qui organise le TCF. « TCF » est une marque de France Éducation international. Les notes affichées
+international, qui organise le TCF. « TCF » est une marque de France Éducation international. AXIS SERVICES n'a pas
+de lien avec Campus France. Les notes affichées
 par le logiciel sont des estimations ; seul le vrai TCF donne un résultat officiel.
 
 ## Contact
 
-**AXIS SERVICES** — WhatsApp : 0540 07 93 28
+**AXIS SERVICES** — WhatsApp : 0540 07 93 28 — Site web : https://axisservices.github.io
 
 ---
 
