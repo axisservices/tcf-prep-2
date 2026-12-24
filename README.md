@@ -15,12 +15,12 @@ l'entretien Campus France.**
 
 | Fonction | Description |
 |---|---|
-| **200 examens blancs** | 100 au format TCF Tout Public, 50 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens Canada et DAP sont composés à partir de la même banque de questions. |
+| **211 examens blancs** | 100 au format TCF Tout Public, 61 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens DAP et les 50 premiers examens Canada sont composés à partir de la même banque de questions ; les examens Canada n° 51 à 61 ont leurs propres questions, avec des textes et des documents sonores plus longs. |
 | **5 épreuves** | Compréhension orale (avec documents sonores), maîtrise des structures de la langue, compréhension écrite, expression écrite, expression orale (enregistrement au micro). |
 | **Résultats** | Score de 100 à 699, niveau du CECRL (A1 à C2) et niveau NCLC pour le TCF Canada. Corrigé détaillé, question par question. |
 | **Une seule épreuve** | Entraînement sur une épreuve au choix, avec le chronomètre du TCF, reprise possible et corrigé détaillé. |
 | **Fiches de révision** | 32 fiches (grammaire, connecteurs, vocabulaire par thème), chacune avec un quiz de 6 questions expliquées. |
-| **Textes modèles** | 300 exemples de réponses pour l'expression écrite et 300 guides pour l'expression orale, avec recherche par mot. |
+| **Textes modèles** | 333 exemples de réponses pour l'expression écrite et 333 guides pour l'expression orale, avec recherche par mot. |
 | **Quiz** | Séries courtes de 10 ou 20 questions, au choix par épreuve et par niveau. Les questions jamais vues passent en premier. |
 | **Réviser mes erreurs** | Les questions ratées sont gardées et proposées à nouveau jusqu'à ce qu'elles soient réussies. |
 | **Ma progression** | Courbe des notes par épreuve, examen après examen. |
@@ -106,7 +106,7 @@ tcf-prep-v2/
 - **Tests automatiques** : tests unitaires de la logique, et tests d'intégration qui pilotent la vraie
   application Windows (examen complet, une seule épreuve, audio, quiz, fiches, textes modèles, conseils, entretien, progression, auto-évaluation, activation).
 - **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
-- **Contrôle audio** : les 2 900 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
+- **Contrôle audio** : les 3 329 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
   vocale) ; ceux qui sont mal compris sont refaits.
 
 ## Contenus
