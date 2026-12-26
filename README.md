@@ -22,6 +22,11 @@ l'entretien Campus France, avec des informations générales sur Entrée express
 | **Fiches de révision** | 37 fiches (grammaire, connecteurs, vocabulaire par thème, français du Québec), chacune avec un quiz de 6 questions expliquées. |
 | **Dictionnaire du Québec** | 318 mots et expressions du français québécois, avec leur équivalent en français de France et une recherche par mot. |
 | **Textes modèles** | 450 exemples de réponses pour l'expression écrite et 450 guides pour l'expression orale, avec recherche par mot. |
+| **Correcteur de textes** | Souligne et explique les fautes d'un texte, sans Internet : accords, conjugaison, mots qui se ressemblent, orthographe. C'est une aide à la relecture, sans note : dans nos essais, il voit environ 8 fautes sur 10. |
+| **Entraînement à l'oral** | Les trois tâches de l'expression orale : l'examinateur parle, l'élève répond au micro, puis se réécoute et lit son bilan (temps de parole, silences, thèmes abordés). 60 questions, 12 situations et 45 thèmes. |
+| **Dictées** | 60 dictées, du niveau A1 au niveau C1, lues en entier puis par groupes de mots, avec la correction expliquée. |
+| **Banque d'idées** | 45 thèmes de la tâche 3 : arguments pour et contre, exemples, et un plan qui se construit au fil des choix. |
+| **Lettres et CV** | 25 modèles de lettres et un CV, à la française ou à la canadienne, à compléter et à enregistrer en PDF. |
 | **Quiz** | Séries courtes de 10 ou 20 questions, au choix par épreuve et par niveau. Les questions jamais vues passent en premier. |
 | **Réviser mes erreurs** | Les questions ratées sont gardées et proposées à nouveau jusqu'à ce qu'elles soient réussies. |
 | **Ma progression** | Courbe des notes par épreuve, examen après examen. |
@@ -76,7 +81,8 @@ tcf-prep-v2/
 │   ├── etudiant/           AXIS Français : l'application vendue (Flutter)
 │   │   ├── écrans          activation, accueil, examen, résultats, quiz, fiches, modèles, conseils,
 │   │   │                   entretien Campus France, Entrée express, recommandations,
-│   │   │                   dictionnaire du Québec, essai du matériel, à propos
+│   │   │                   dictionnaire du Québec, correcteur, dictées, banque d'idées, oral,
+│   │   │                   lettres et CV, essai du matériel, à propos
 │   │   ├── progression     courbe de progression
 │   │   └── tests           tests unitaires + tests d'intégration sur Windows
 │   └── studio/             AXIS STUDIO : l'outil interne (Flutter)
@@ -84,7 +90,8 @@ tcf-prep-v2/
 │       ├── examens         contrôle de conformité, fabrication du pack USB
 │       └── licences        création des licences
 │
-├── outils/                 Chaîne audio (Python)
+├── outils/                 Chaîne audio et correcteur (Python)
+│   ├── correcteur          correcteur de textes : Grammalecte et règles AXIS
 │   ├── fabrication         synthèse vocale des documents sonores, une voix par personnage
 │   ├── vérification        débit, hauteur de voix, répliques manquantes
 │   └── compression         conversion en MP3
@@ -102,6 +109,7 @@ tcf-prep-v2/
 |---|---|
 | Applications | Flutter / Dart (Windows) |
 | Documents sonores | Piper (synthèse vocale libre, hors ligne) |
+| Correcteur de textes | Grammalecte (logiciel libre) et règles AXIS, avec Python, hors ligne |
 | Contrôle qualité audio | Vosk (reconnaissance vocale hors ligne) : chaque audio est réécouté automatiquement |
 | Installateur | Inno Setup |
 | Suivi du code | Git |
@@ -109,10 +117,13 @@ tcf-prep-v2/
 ## Qualité
 
 - **Tests automatiques** : tests unitaires de la logique, et tests d'intégration qui pilotent la vraie
-  application Windows (examen complet, une seule épreuve, audio, quiz, fiches, textes modèles, conseils, entretien, progression, auto-évaluation, activation).
+  application Windows (examen complet, une seule épreuve, audio, quiz, fiches, textes modèles, conseils, entretien, correcteur, dictées, oral, lettres, progression, auto-évaluation, activation).
 - **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
-- **Contrôle audio** : les 4 850 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
-  vocale) ; ceux qui sont mal compris sont refaits.
+- **Contrôle du correcteur** : une faute est ajoutée dans 4 241 phrases justes, puis on compte celles que le correcteur voit
+  (environ 8 sur 10) et ses remarques inutiles.
+- **Contrôle audio** : les 4 850 documents sonores des examens sont analysés (débit, voix, compréhension par reconnaissance
+  vocale) ; ceux qui sont mal compris sont refaits. Les 1 161 audios des dictées et
+  de l'oral passent aussi par la reconnaissance vocale.
 
 ## Contenus
 
@@ -125,6 +136,9 @@ Documents sonores produits avec le moteur libre **Piper** (licence MIT) et les v
 - « siwis » : SIWIS French Speech Synthesis Database, licence CC BY 4.0 ;
 - « upmc » (Jessica, Pierre) : corpus UPMC / MaryTTS, licence CC BY-SA 4.0 ;
 - « tom » : voix française de Tjiho, licence AGPL v3.
+
+Correcteur de textes : **Grammalecte** 2.3.0 (licence GNU GPL v3, et MPL 2.0 pour `graphspell`), règles AXIS (GNU GPL v3) et
+**Python** (licence PSF). Leur code source et leurs licences sont livrés avec le logiciel, dans le dossier `correcteur`.
 
 ## Avertissement
 
