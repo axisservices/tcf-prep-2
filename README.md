@@ -3,7 +3,7 @@
 *Préparation au TCF. Anciennement « TCF PREP 2 ».*
 
 **Logiciel de préparation au TCF (Test de connaissance du français), TCF Tout Public, TCF Canada et TCF DAP, et à
-l'entretien Campus France.**
+l'entretien Campus France, avec des informations générales sur Entrée express (Canada).**
 Édité par **AXIS SERVICES**. Il fonctionne sur Windows, entièrement hors ligne, et se distribue sur clé USB.
 
 > Ce dépôt présente l'organisation générale du projet. **Le code source et les contenus d'examens sont privés**
@@ -15,17 +15,21 @@ l'entretien Campus France.**
 
 | Fonction | Description |
 |---|---|
-| **211 examens blancs** | 100 au format TCF Tout Public, 61 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens DAP et les 50 premiers examens Canada sont composés à partir de la même banque de questions ; les examens Canada n° 51 à 61 ont leurs propres questions, avec des textes et des documents sonores plus longs. |
+| **250 examens blancs** | 100 au format TCF Tout Public, 100 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens DAP et les 50 premiers examens Canada (textes plus courts) sont composés à partir de la même banque de questions ; les examens Canada n° 51 à 100 ont leurs propres questions, avec des images, des textes longs et 24 à 30 minutes de documents sonores. |
 | **5 épreuves** | Compréhension orale (avec documents sonores), maîtrise des structures de la langue, compréhension écrite, expression écrite, expression orale (enregistrement au micro). |
 | **Résultats** | Score de 100 à 699, niveau du CECRL (A1 à C2) et niveau NCLC pour le TCF Canada. Corrigé détaillé, question par question. |
 | **Une seule épreuve** | Entraînement sur une épreuve au choix, avec le chronomètre du TCF, reprise possible et corrigé détaillé. |
-| **Fiches de révision** | 32 fiches (grammaire, connecteurs, vocabulaire par thème), chacune avec un quiz de 6 questions expliquées. |
-| **Textes modèles** | 333 exemples de réponses pour l'expression écrite et 333 guides pour l'expression orale, avec recherche par mot. |
+| **Fiches de révision** | 37 fiches (grammaire, connecteurs, vocabulaire par thème, français du Québec), chacune avec un quiz de 6 questions expliquées. |
+| **Dictionnaire du Québec** | 318 mots et expressions du français québécois, avec leur équivalent en français de France et une recherche par mot. |
+| **Textes modèles** | 450 exemples de réponses pour l'expression écrite et 450 guides pour l'expression orale, avec recherche par mot. |
 | **Quiz** | Séries courtes de 10 ou 20 questions, au choix par épreuve et par niveau. Les questions jamais vues passent en premier. |
 | **Réviser mes erreurs** | Les questions ratées sont gardées et proposées à nouveau jusqu'à ce qu'elles soient réussies. |
 | **Ma progression** | Courbe des notes par épreuve, examen après examen. |
 | **Conseils et orientation** | Point faible de l'élève, conseils selon son objectif (Canada, études, France), plan de révision, phrases utiles. |
 | **Entretien Campus France** | Étapes de la procédure, 24 questions fréquentes avec conseils et exemples, fiche « Mon projet », simulation d'entretien chronométrée. |
+| **Entrée express (Canada)** | Informations générales, avec leur date de vérification et les liens officiels : programmes, étapes, documents à cocher, délais, budget, calcul des points, arnaques à éviter. |
+| **Conseils et recommandations** | Étapes de l'élève selon son projet, plan de travail jusqu'à la date du test. |
+| **Essai du matériel** | Vérification du son et du micro avant de commencer un examen. |
 | **Auto-évaluation** | Grille en 5 critères pour noter soi-même l'écrit et l'oral sur 20. |
 | **Licence** | Licence à vie pour 1 ordinateur, activée par un code, sans Internet. |
 
@@ -71,7 +75,8 @@ tcf-prep-v2/
 ├── apps/
 │   ├── etudiant/           AXIS Français : l'application vendue (Flutter)
 │   │   ├── écrans          activation, accueil, examen, résultats, quiz, fiches, modèles, conseils,
-│   │   │                   entretien Campus France, à propos
+│   │   │                   entretien Campus France, Entrée express, recommandations,
+│   │   │                   dictionnaire du Québec, essai du matériel, à propos
 │   │   ├── progression     courbe de progression
 │   │   └── tests           tests unitaires + tests d'intégration sur Windows
 │   └── studio/             AXIS STUDIO : l'outil interne (Flutter)
@@ -106,7 +111,7 @@ tcf-prep-v2/
 - **Tests automatiques** : tests unitaires de la logique, et tests d'intégration qui pilotent la vraie
   application Windows (examen complet, une seule épreuve, audio, quiz, fiches, textes modèles, conseils, entretien, progression, auto-évaluation, activation).
 - **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
-- **Contrôle audio** : les 3 329 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
+- **Contrôle audio** : les 4 850 documents sonores sont analysés (débit, voix, compréhension par reconnaissance
   vocale) ; ceux qui sont mal compris sont refaits.
 
 ## Contenus
@@ -125,7 +130,7 @@ Documents sonores produits avec le moteur libre **Piper** (licence MIT) et les v
 
 AXIS Français est un outil d'entraînement indépendant. Il n'est ni édité ni approuvé par France Éducation
 international, qui organise le TCF. « TCF » est une marque de France Éducation international. AXIS SERVICES n'a pas
-de lien avec Campus France. Les notes affichées
+de lien avec Campus France ni avec le gouvernement du Canada, et n'est pas un représentant autorisé en immigration. Les notes affichées
 par le logiciel sont des estimations ; seul le vrai TCF donne un résultat officiel.
 
 ## Contact
