@@ -15,7 +15,7 @@ l'entretien Campus France, avec des informations générales sur Entrée express
 
 | Fonction | Description |
 |---|---|
-| **250 examens blancs** | 100 au format TCF Tout Public, 100 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens DAP et les 50 premiers examens Canada (textes plus courts) sont composés à partir de la même banque de questions ; les examens Canada n° 51 à 100 ont leurs propres questions, avec des images, des textes longs et 24 à 30 minutes de documents sonores. |
+| **250 examens blancs** | 100 au format TCF Tout Public, 100 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens DAP et les 50 premiers examens Canada (textes plus courts) sont composés à partir de la même banque de questions ; les examens Canada n° 51 à 100 ont leurs propres questions, avec des images, des textes longs et environ 25 minutes de documents sonores. |
 | **5 épreuves** | Compréhension orale (avec documents sonores), maîtrise des structures de la langue, compréhension écrite, expression écrite, expression orale (enregistrement au micro). |
 | **Résultats** | Score de 100 à 699, niveau du CECRL (A1 à C2) et niveau NCLC pour le TCF Canada. Corrigé détaillé, question par question. |
 | **Une seule épreuve** | Entraînement sur une épreuve au choix, avec le chronomètre du TCF, reprise possible et corrigé détaillé. |
@@ -108,7 +108,7 @@ tcf-prep-v2/
 | Domaine | Outil |
 |---|---|
 | Applications | Flutter / Dart (Windows) |
-| Documents sonores | Piper (synthèse vocale libre, hors ligne) |
+| Documents sonores | Supertonic 3 (synthèse vocale, hors ligne) : six voix, trois femmes et trois hommes |
 | Correcteur de textes | Grammalecte (logiciel libre) et règles AXIS, avec Python, hors ligne |
 | Contrôle qualité audio | Vosk (reconnaissance vocale hors ligne) : chaque audio est réécouté automatiquement |
 | Installateur | Inno Setup |
@@ -121,9 +121,9 @@ tcf-prep-v2/
 - **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
 - **Contrôle du correcteur** : une faute est ajoutée dans 4 241 phrases justes, puis on compte celles que le correcteur voit
   (environ 8 sur 10) et ses remarques inutiles.
-- **Contrôle audio** : les 4 850 documents sonores des examens sont analysés (débit, voix, compréhension par reconnaissance
-  vocale) ; ceux qui sont mal compris sont refaits. Les 1 161 audios des dictées et
-  de l'oral passent aussi par la reconnaissance vocale.
+- **Contrôle audio** : les 6 011 audios (examens, dictées, oral) ont été refaits pour la version 2.7. Chaque phrase est réécoutée
+  par reconnaissance vocale, puis relue quand un mot semble mal dit ; la fin des mots, les liaisons et les nombres ont leur propre contrôle,
+  avec les anciens audios comme point de comparaison.
 
 ## Contenus
 
@@ -132,10 +132,8 @@ sont pas des sujets officiels. Ils ont été rédigés et relus avec l'aide d'un
 
 ## Crédits
 
-Documents sonores produits avec le moteur libre **Piper** (licence MIT) et les voix :
-- « siwis » : SIWIS French Speech Synthesis Database, licence CC BY 4.0 ;
-- « upmc » (Jessica, Pierre) : corpus UPMC / MaryTTS, licence CC BY-SA 4.0 ;
-- « tom » : voix française de Tjiho, licence AGPL v3.
+Toutes les voix sont des **voix de synthèse**, produites avec le modèle **Supertonic 3** de Supertone (licence BigScience Open RAIL-M).
+Ni le modèle ni son programme ne sont livrés avec le logiciel : seulement les fichiers son.
 
 Correcteur de textes : **Grammalecte** 2.3.0 (licence GNU GPL v3, et MPL 2.0 pour `graphspell`), règles AXIS (GNU GPL v3) et
 **Python** (licence PSF). Leur code source et leurs licences sont livrés avec le logiciel, dans le dossier `correcteur`.
