@@ -4,7 +4,8 @@
 
 **Logiciel de préparation au TCF (Test de connaissance du français), TCF Tout Public, TCF Canada et TCF DAP, et à
 l'entretien Campus France, avec des informations générales sur Entrée express (Canada).**
-Édité par **AXIS SERVICES**. Il fonctionne sur Windows, entièrement hors ligne, et se distribue sur clé USB.
+Édité par **AXIS SERVICES**. Il fonctionne sur ordinateur Windows et sur téléphone Android,
+entièrement hors ligne. La version Windows se distribue sur clé USB ; AXIS SERVICES installe l'application Android par câble.
 
 > Ce dépôt présente l'organisation générale du projet. **Le code source et les contenus d'examens sont privés**
 > et ne sont pas publiés ici.
@@ -36,7 +37,7 @@ l'entretien Campus France, avec des informations générales sur Entrée express
 | **Conseils et recommandations** | Étapes de l'élève selon son projet, plan de travail jusqu'à la date du test. |
 | **Essai du matériel** | Vérification du son et du micro avant de commencer un examen. |
 | **Auto-évaluation** | Grille en 5 critères pour noter soi-même l'écrit et l'oral sur 20. |
-| **Licence** | Licence à vie pour 1 ordinateur, activée par un code, sans Internet. |
+| **Licence** | Licence à vie pour 1 ordinateur et 1 téléphone Android, activés avec le même code. Le logiciel fonctionne sans Internet. |
 
 ---
 
@@ -51,9 +52,9 @@ l'entretien Campus France, avec des informations générales sur Entrée express
                                  │ pack d'examens                 │ licence
                                  │ (signé et chiffré)             │ (code par WhatsApp)
                                  ▼                                ▼
-                 ┌────────────────────────── Poste de l'élève ───────────────────────┐
-  Clé USB ─────► │  AXIS Français (Windows)                                          │
-                 │   100 % hors ligne : examens, quiz, résultats, progression        │
+                 ┌────────────────────── Appareils de l'élève ───────────────────────┐
+  Clé USB ─────► │  AXIS Français (ordinateur Windows, téléphone Android)            │
+  ou câble       │   100 % hors ligne : examens, quiz, résultats, progression        │
                  └───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -84,6 +85,7 @@ tcf-prep-v2/
 │   │   │                   dictionnaire du Québec, correcteur, dictées, banque d'idées, oral,
 │   │   │                   lettres et CV, essai du matériel, à propos
 │   │   ├── progression     courbe de progression
+│   │   ├── téléphone       mise en page et gestes du téléphone (Android)
 │   │   └── tests           tests unitaires + tests d'intégration sur Windows
 │   └── studio/             AXIS STUDIO : l'outil interne (Flutter)
 │       ├── validation      relecture des questions (valider / à corriger / refuser)
@@ -96,7 +98,7 @@ tcf-prep-v2/
 │   ├── vérification        débit, hauteur de voix, répliques manquantes
 │   └── compression         conversion en MP3
 │
-├── packaging/              Installateur Windows
+├── packaging/              Installateur Windows, notices
 ├── docs/                   Cahier des charges, architecture, format des contenus, licences
 └── contenus/               (privé) banque de questions, examens, audios
 ```
@@ -107,17 +109,19 @@ tcf-prep-v2/
 
 | Domaine | Outil |
 |---|---|
-| Applications | Flutter / Dart (Windows) |
+| Applications | Flutter / Dart (Windows et Android, même base de code) |
 | Documents sonores | Supertonic 3 (synthèse vocale, hors ligne) : six voix, trois femmes et trois hommes |
 | Correcteur de textes | Grammalecte (logiciel libre) et règles AXIS, avec Python, hors ligne |
 | Contrôle qualité audio | Vosk (reconnaissance vocale hors ligne) : chaque audio est réécouté automatiquement |
-| Installateur | Inno Setup |
+| Installateur | Inno Setup (Windows) ; application signée, installée par câble (Android) |
 | Suivi du code | Git |
 
 ## Qualité
 
 - **Tests automatiques** : tests unitaires de la logique, et tests d'intégration qui pilotent la vraie
   application Windows (examen complet, une seule épreuve, audio, quiz, fiches, textes modèles, conseils, entretien, correcteur, dictées, oral, lettres, progression, auto-évaluation, activation).
+- **Téléphone** : chaque page est vérifiée à quatre tailles d'écran, du petit téléphone à la tablette ; l'application a ensuite
+  été installée, activée et essayée sur un vrai téléphone Android.
 - **Contrôle des contenus** : chaque examen est vérifié contre le format officiel avant d'entrer dans un pack.
 - **Contrôle du correcteur** : une faute est ajoutée dans 4 241 phrases justes, puis on compte celles que le correcteur voit
   (environ 8 sur 10) et ses remarques inutiles.
