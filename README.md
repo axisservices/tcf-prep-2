@@ -5,7 +5,7 @@
 **Logiciel de préparation au TCF (Test de connaissance du français), TCF Tout Public, TCF Canada et TCF DAP, et à
 l'entretien Campus France, avec des informations générales sur Entrée express (Canada).**
 Édité par **AXIS SERVICES**. Il fonctionne sur ordinateur Windows et sur téléphone Android,
-entièrement hors ligne. La version Windows se distribue sur clé USB ; AXIS SERVICES installe l'application Android par câble.
+entièrement hors ligne. Les deux versions se distribuent sur la même clé USB et s'installent sans connexion Internet.
 
 > Ce dépôt présente l'organisation générale du projet. **Le code source et les contenus d'examens sont privés**
 > et ne sont pas publiés ici.
@@ -54,7 +54,7 @@ entièrement hors ligne. La version Windows se distribue sur clé USB ; AXIS SER
                                  ▼                                ▼
                  ┌────────────────────── Appareils de l'élève ───────────────────────┐
   Clé USB ─────► │  AXIS Français (ordinateur Windows, téléphone Android)            │
-  ou câble       │   100 % hors ligne : examens, quiz, résultats, progression        │
+                 │   100 % hors ligne : examens, quiz, résultats, progression        │
                  └───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -113,7 +113,7 @@ tcf-prep-v2/
 | Documents sonores | Supertonic 3 (synthèse vocale, hors ligne) : six voix, trois femmes et trois hommes |
 | Correcteur de textes | Grammalecte (logiciel libre) et règles AXIS, avec Python, hors ligne |
 | Contrôle qualité audio | Vosk (reconnaissance vocale hors ligne) : chaque audio est réécouté automatiquement |
-| Installateur | Inno Setup (Windows) ; application signée, installée par câble (Android) |
+| Installateur | Inno Setup (Windows) ; application signée, installée depuis la clé USB (Android) |
 | Suivi du code | Git |
 
 ## Qualité
