@@ -19,6 +19,12 @@ entièrement hors ligne. Les deux versions se distribuent sur la même clé USB 
 | **250 examens blancs** | 100 au format TCF Tout Public, 100 au format TCF Canada, 50 au format TCF DAP. Durées, nombre de questions et ordre des épreuves conformes aux formats officiels. Les examens DAP et les 50 premiers examens Canada (textes plus courts) sont composés à partir de la même banque de questions ; les examens Canada n° 51 à 100 ont leurs propres questions, avec des images, des textes longs et environ 25 minutes de documents sonores. |
 | **5 épreuves** | Compréhension orale (avec documents sonores), maîtrise des structures de la langue, compréhension écrite, expression écrite, expression orale (enregistrement au micro). |
 | **Résultats** | Score de 100 à 699, niveau du CECRL (A1 à C2) et niveau NCLC pour le TCF Canada. Corrigé détaillé, question par question. |
+| **Bienvenue et guide** | Au premier lancement : prénom, projet et date du test, puis un guide en images. |
+| **Petit test de niveau** | Facultatif : 15 questions qui s'adaptent aux réponses, environ 10 minutes. Il estime le niveau de départ. |
+| **Programme du jour** | Deux ou trois exercices chaque jour, choisis selon le niveau, le projet et la date du test. |
+| **Jours de suite et médailles** | Le compte des jours de travail qui se suivent, et 16 médailles à gagner. |
+| **Expression du jour** | Une expression française courante, son sens et un exemple. |
+| **Dossier de progression** | Une page au nom de l'élève, à enregistrer en PDF : niveaux estimés, du départ à aujourd'hui, courbe des notes, travail fait, médailles. |
 | **Une seule épreuve** | Entraînement sur une épreuve au choix, avec le chronomètre du TCF, reprise possible et corrigé détaillé. |
 | **Fiches de révision** | 37 fiches (grammaire, connecteurs, vocabulaire par thème, français du Québec), chacune avec un quiz de 6 questions expliquées. |
 | **Dictionnaire du Québec** | 318 mots et expressions du français québécois, avec leur équivalent en français de France et une recherche par mot. |
@@ -80,11 +86,12 @@ tcf-prep-v2/
 │
 ├── apps/
 │   ├── etudiant/           AXIS Français : l'application vendue (Flutter)
-│   │   ├── écrans          activation, accueil, examen, résultats, quiz, fiches, modèles, conseils,
+│   │   ├── écrans          activation, bienvenue, guide, petit test de niveau, accueil et programme du jour,
+│   │   │                   parcours de l'élève, examen, résultats, quiz, fiches, modèles, conseils,
 │   │   │                   entretien Campus France, Entrée express, recommandations,
 │   │   │                   dictionnaire du Québec, correcteur, dictées, banque d'idées, oral,
 │   │   │                   lettres et CV, essai du matériel, à propos
-│   │   ├── progression     courbe de progression
+│   │   ├── progression     courbe, journal de travail, médailles, dossier en PDF
 │   │   ├── téléphone       mise en page et gestes du téléphone (Android)
 │   │   └── tests           tests unitaires + tests d'intégration sur Windows
 │   └── studio/             AXIS STUDIO : l'outil interne (Flutter)
